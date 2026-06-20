@@ -1,0 +1,31 @@
+# Game client (tải qua GitHub Releases, KHÔNG commit lên git - quá lớn)
+/client/
+/Client*/
+*.zip
+*.7z
+*.rar
+
+# Máy ảo gốc / file dump server (chỉ dùng để build base image)
+*.vmdk
+*.vmx
+*.vmsd
+*.vmxf
+*.nvram
+*.vmem
+*.vmss
+*.raw
+*.img
+*.tar
+*.tar.gz
+
+# Build artifacts của billing
+/billing-src/billing
+/billing-src/billing.exe
+/billing-src/billing_amd64
+/billing-src/billing_*
+/billing-src/dist/
+
+# Linh tinh
+*.log
+.DS_Store
+Thumbs.db

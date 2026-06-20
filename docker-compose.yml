@@ -1,0 +1,20 @@
+# Thiên Long Bát Bộ 0.26 — server (dành cho người chơi)
+# Image được tải sẵn từ GitHub Container Registry, không cần build.
+services:
+  tlbb:
+    image: ghcr.io/realitechteam/tlbb-server:0.26
+    container_name: tlbb-server
+    init: true                      # tini làm PID1, tự dọn process zombie
+    ports:
+      - "127.0.0.1:7384:7384"       # Login  (client kết nối đầu tiên)
+      - "127.0.0.1:3731:3731"       # Game Server (sau khi chọn nhân vật)
+    sysctls:
+      kernel.shmmax: "1073741824"   # cho ShareMemory (System V shared memory)
+      kernel.shmall: "2097152"
+    shm_size: "256m"
+    volumes:
+      - tlbb-mysql:/data/mysql       # lưu tài khoản + nhân vật
+    restart: unless-stopped
+
+volumes:
+  tlbb-mysql:

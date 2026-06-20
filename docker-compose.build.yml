@@ -1,0 +1,26 @@
+# Dành cho MAINTAINER: build lại image từ source (cần có image tlbb:base).
+# Tạo tlbb:base trước bằng: scripts/build-base-image.sh
+#
+#   docker compose -f docker-compose.build.yml build
+#   docker compose -f docker-compose.build.yml up -d
+services:
+  tlbb:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ghcr.io/realitechteam/tlbb-server:0.26
+    container_name: tlbb-server
+    init: true
+    ports:
+      - "127.0.0.1:7384:7384"
+      - "127.0.0.1:3731:3731"
+    sysctls:
+      kernel.shmmax: "1073741824"
+      kernel.shmall: "2097152"
+    shm_size: "256m"
+    volumes:
+      - tlbb-mysql:/data/mysql
+    restart: unless-stopped
+
+volumes:
+  tlbb-mysql:

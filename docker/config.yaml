@@ -1,0 +1,18 @@
+# Cấu hình billing server (liuguangw/billing_go)
+# Billing lắng nghe cổng 12680 cho Login server kết nối tới, và xác thực
+# tài khoản trong database `web`, bảng `account` (mật khẩu MD5).
+ip: 0.0.0.0
+port: 12680
+db_host: 127.0.0.1
+db_port: 3306
+db_user: root
+db_password: qwerty
+db_name: web
+allow_old_password: false
+# auto_reg=true: tài khoản chưa tồn tại sẽ được tự động tạo khi đăng nhập lần đầu
+# -> chơi offline chỉ cần gõ tên tài khoản + mật khẩu bất kỳ là vào được.
+auto_reg: true
+point_fix: 0
+max_client_count: 500
+pc_max_client_count: 30
+bill_type: 0
