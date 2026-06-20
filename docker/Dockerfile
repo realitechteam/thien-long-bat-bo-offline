@@ -26,10 +26,29 @@ RUN cd /home/tlbb/Server/Config && \
 COPY --from=billing-build /billing /home/tlbb/billing
 COPY docker/config.yaml /home/tlbb/config.yaml
 COPY docker/init.sql /opt/tlbb/init.sql
+COPY docker/sanitize.sql /opt/tlbb/sanitize.sql
 COPY docker/entrypoint.sh /opt/tlbb/entrypoint.sh
 RUN chmod +x /home/tlbb/billing /opt/tlbb/entrypoint.sh && \
     sed -i 's/\r$//' /opt/tlbb/entrypoint.sh && \
     mkdir -p /data /var/log
+
+# --- Làm sạch dữ liệu seed (xóa thông tin cá nhân khỏi DB) -------------------
+RUN /usr/local/mysql5.0.45/bin/mysqld_safe --user=root \
+        --datadir=/usr/local/mysql5.0.45/var >/tmp/m.log 2>&1 & \
+    for i in $(seq 1 30); do \
+      /usr/local/mysql5.0.45/bin/mysqladmin -uroot -pqwerty ping >/dev/null 2>&1 && break; sleep 1; done; \
+    /usr/local/mysql5.0.45/bin/mysql -uroot -pqwerty < /opt/tlbb/sanitize.sql; \
+    /usr/local/mysql5.0.45/bin/mysqladmin -uroot -pqwerty shutdown; sleep 3
+
+# --- Xóa dữ liệu cá nhân của chủ máy ảo gốc (history, ssh key, log) ----------
+RUN rm -f  /root/.bash_history /root/.mysql_history /root/.viminfo \
+           /etc/ssh/ssh_host_* \
+           /usr/local/mysql5.0.45/var/ubuntu.err \
+           /usr/local/mysql5.0.45/var/*.err \
+           /home/tlbb/billing.log && \
+    rm -rf /root/.aptitude /root/.cache /root/.debtags \
+           /var/log/* /home/tlbb/Server/Log/* /tmp/* && \
+    sed -i 's#^root:[^:]*:#root:*:#' /etc/shadow 2>/dev/null || true
 
 EXPOSE 7384 3731
 ENTRYPOINT ["/opt/tlbb/entrypoint.sh"]

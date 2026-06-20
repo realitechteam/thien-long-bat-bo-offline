@@ -96,6 +96,14 @@ Thêm: [docs/HUONG-DAN.md](docs/HUONG-DAN.md).
 
 ---
 
+## 💼 Mở server private (nhánh `commercial`)
+
+Muốn mở server công khai/thu phí (rate cao, ĐMP, GM, 1PC, deploy VPS/LAN)? Xem nhánh `commercial`:
+```bash
+git checkout commercial
+```
+→ Hướng dẫn đầy đủ: [docs/COMMERCIAL.md](docs/COMMERCIAL.md). (Lưu ý pháp lý: thu phí trên game có bản quyền là vi phạm — tự chịu trách nhiệm.)
+
 ## 🙏 Credits
 
 - Server/Client gốc: **Changyou / Sohu**, phát hành VN bởi **FPT Online** (2009)

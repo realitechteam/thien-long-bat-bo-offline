@@ -1,0 +1,34 @@
+# =============================================================================
+#  TLBB 0.26 - SERVER PUBLIC (thương mại / private server)
+#  Cấu hình qua file .env (copy từ .env.example).
+#
+#  BẢO MẬT: chỉ publish 7384 (Login) và 3731 (Game) ra ngoài.
+#  MySQL(3306) / billing(12680) / World(777) KHÔNG mở ra Internet (chỉ nội bộ).
+#
+#   docker compose -f docker-compose.commercial.yml up -d
+# =============================================================================
+services:
+  tlbb:
+    image: ghcr.io/realitechteam/tlbb-server:0.26-commercial
+    container_name: tlbb-server
+    init: true
+    environment:
+      ADVERTISE_IP: "${ADVERTISE_IP:-127.0.0.1}"   # IP public/LAN client kết nối tới
+      EXP_RATE: "${EXP_RATE:-}"                     # vd 50.0 (trống = mặc định 10.0)
+      DROP_RATE: "${DROP_RATE:-}"                   # vd 2.0  (trống = mặc định 1.0)
+      PC_MAX: "${PC_MAX:-3}"                        # số acc tối đa / 1 máy
+      GM_GUIDS: "${GM_GUIDS:-}"                      # charguid của GM, cách nhau dấu phẩy
+      DB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-qwerty}"
+    ports:
+      - "${BIND_IP:-0.0.0.0}:7384:7384"             # Login (client kết nối đầu tiên)
+      - "${BIND_IP:-0.0.0.0}:3731:3731"             # Game Server
+    sysctls:
+      kernel.shmmax: "1073741824"
+      kernel.shmall: "2097152"
+    shm_size: "256m"
+    volumes:
+      - tlbb-mysql:/data/mysql
+    restart: unless-stopped
+
+volumes:
+  tlbb-mysql:
